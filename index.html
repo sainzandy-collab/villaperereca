@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Villa Perereca — Mantenimiento del Hogar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --siena:#c47a3a;--siena-light:#d4955a;--siena-dark:#a05f22;
+  --salvia:#7a9478;--salvia-light:#9db89a;--salvia-dark:#5a7458;
+  --ocre:#c8a96e;--ocre-light:#dfc090;
+  --terracota:#b05a4a;--lino:#f2ead8;--lino-dark:#e4d9c0;
+  --blanco:#faf6ee;--tierra:#6b4c2a;--tierra-light:#8a6a45;
+  --txt-dark:#3a2a18;--txt-mid:#6b5540;--txt-light:#9a8068;
+  --shadow:rgba(58,42,24,.12);--shadow-md:rgba(58,42,24,.2);
+  --border:rgba(200,169,110,.35);--border-dark:rgba(200,169,110,.6);
+  --r:12px;--r-sm:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Jost',sans-serif;background:var(--blanco);color:var(--txt-dark);min-height:100vh;
+  background-image:radial-gradient(ellipse at 20% 0%,rgba(196,122,58,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(122,148,120,.08) 0%,transparent 60%);}
+.app{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:240px;min-width:240px;background:var(--tierra);background-image:linear-gradient(160deg,rgba(176,90,74,.18) 0%,transparent 50%);color:var(--lino);display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100;box-shadow:4px 0 24px var(--shadow-md);}
+.sidebar-logo{padding:16px 18px 14px;border-bottom:1px solid rgba(255,255,255,.1);display:flex;align-items:center;gap:11px;cursor:pointer;transition:background .2s;}
+.sidebar-logo:hover{background:rgba(255,255,255,.05);}
+.logo-img-wrap{width:46px;height:46px;border-radius:10px;border:2px solid rgba(255,255,255,.2);flex-shrink:0;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;}
+.logo-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+.logo-text h1{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:600;color:var(--lino);line-height:1.15;}
+.logo-text p{font-size:8.5px;font-weight:300;letter-spacing:.15em;text-transform:uppercase;color:rgba(242,234,216,.45);margin-top:3px;}
+.logo-upload-hint{font-size:8px;color:rgba(242,234,216,.25);margin-top:2px;letter-spacing:.05em;}
+.sidebar-nav{flex:1;padding:10px 0;overflow-y:auto;}
+.nav-section-label{font-size:9px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,234,216,.4);padding:10px 20px 3px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;transition:all .2s;font-size:13px;color:rgba(242,234,216,.75);border-left:3px solid transparent;}
+.nav-item:hover{background:rgba(255,255,255,.06);color:var(--lino);border-left-color:rgba(200,169,110,.4);}
+.nav-item.active{background:rgba(200,169,110,.15);color:var(--ocre-light);border-left-color:var(--ocre);font-weight:500;}
+.nav-item .icon{font-size:15px;width:20px;text-align:center;}
+.nav-badge{margin-left:auto;background:var(--terracota);color:white;font-size:9px;padding:1px 6px;border-radius:10px;}
+.sidebar-footer{padding:12px 20px;border-top:1px solid rgba(255,255,255,.1);font-size:10px;color:rgba(242,234,216,.28);font-style:italic;font-family:'Cormorant Garamond',serif;}
+
+/* MAIN */
+.main{margin-left:240px;flex:1;min-height:100vh;display:flex;flex-direction:column;}
+.topbar{background:var(--blanco);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);}
+.topbar-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:500;color:var(--tierra);display:flex;align-items:center;gap:10px;}
+.topbar-date{font-size:12px;color:var(--txt-light);font-style:italic;font-family:'Cormorant Garamond',serif;}
+.topbar-actions{display:flex;gap:10px;align-items:center;}
+.content{padding:28px 32px;flex:1;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:var(--r-sm);border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;font-weight:500;transition:all .2s;}
+.btn-primary{background:var(--siena);color:white;}
+.btn-primary:hover{background:var(--siena-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(196,122,58,.35);}
+.btn-secondary{background:var(--lino-dark);color:var(--tierra);border:1px solid var(--border-dark);}
+.btn-secondary:hover{background:var(--lino);}
+.btn-ghost{background:transparent;color:var(--txt-mid);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--lino);}
+.btn-danger{background:var(--terracota);color:white;}
+.btn-danger:hover{background:#8f3c2e;}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-xs{padding:3px 9px;font-size:11px;}
+
+/* CARDS */
+.card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:0 2px 12px var(--shadow);}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--tierra);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+
+/* STAT CARDS */
+.stat-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:20px;box-shadow:0 2px 12px var(--shadow);position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.stat-card.siena::before{background:var(--siena);}
+.stat-card.salvia::before{background:var(--salvia);}
+.stat-card.ocre::before{background:var(--ocre);}
+.stat-card.terracota::before{background:var(--terracota);}
+.stat-label{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-light);margin-bottom:8px;}
+.stat-value{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--tierra);line-height:1;}
+.stat-sub{font-size:12px;color:var(--txt-light);margin-top:6px;}
+.stat-icon{position:absolute;top:16px;right:16px;font-size:28px;opacity:.15;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+.badge-pendiente{background:#fef3e2;color:#b37a1a;border:1px solid #f0cc80;}
+.badge-en-curso{background:#e8f0fe;color:#2a5cd4;border:1px solid #9ab4f5;}
+.badge-hecho{background:#e6f4ea;color:#2a7a3a;border:1px solid #8dcca0;}
+.badge-baja{background:#f0f0f0;color:#666;border:1px solid #ccc;}
+.badge-media{background:#fff8e1;color:#c07800;border:1px solid #f0cc60;}
+.badge-alta{background:#fff0e6;color:#c04000;border:1px solid #f0a070;}
+.badge-urgente{background:#ffe6e6;color:#c00020;border:1px solid #f08090;}
+.badge-ganador{background:#e8f5e9;color:#2a7a3a;border:1px solid #81c784;padding:2px 8px;border-radius:12px;font-size:11px;}
+
+/* FORMS */
+.form-group{margin-bottom:14px;}
+.form-label{display:block;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-mid);margin-bottom:5px;}
+.form-control{width:100%;padding:9px 13px;border:1px solid var(--border-dark);border-radius:var(--r-sm);font-family:'Jost',sans-serif;font-size:13px;color:var(--txt-dark);background:var(--blanco);transition:border-color .2s,box-shadow .2s;outline:none;}
+.form-control:focus{border-color:var(--siena);box-shadow:0 0 0 3px rgba(196,122,58,.1);}
+textarea.form-control{resize:vertical;min-height:80px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{text-align:left;padding:10px 14px;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-light);background:var(--lino);border-bottom:1px solid var(--border-dark);}
+td{padding:11px 14px;border-bottom:1px solid var(--border);color:var(--txt-dark);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(242,234,216,.4);}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(58,42,24,.5);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:white;border-radius:var(--r);width:100%;max-width:640px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(58,42,24,.3);transform:translateY(16px);transition:transform .25s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:1;}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--tierra);}
+.modal-body{padding:20px 24px;}
+.modal-footer{padding:14px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:white;}
+.btn-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--txt-light);padding:0 4px;line-height:1;}
+
+/* STARS */
+.stars{display:flex;gap:3px;cursor:pointer;}
+.star{font-size:18px;color:#ddd;transition:color .15s;}
+.star.filled{color:var(--ocre);}
+
+/* CAT TAG */
+.cat-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;background:var(--lino);border:1px solid var(--border-dark);border-radius:20px;font-size:11px;color:var(--tierra);font-weight:500;}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;}
+.timeline-item{display:flex;gap:16px;position:relative;padding-bottom:20px;}
+.timeline-item:last-child{padding-bottom:0;}
+.timeline-dot{width:32px;height:32px;border-radius:50%;background:var(--siena);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+.timeline-line{position:absolute;left:15px;top:34px;bottom:0;width:2px;background:var(--border-dark);}
+
+/* FILTERS */
+.filters-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px;padding:14px 16px;background:var(--lino);border-radius:var(--r-sm);border:1px solid var(--border);}
+.filter-label{font-size:11px;font-weight:500;color:var(--txt-light);letter-spacing:.08em;text-transform:uppercase;}
+
+/* PHOTOS */
+.photo-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.photo-thumb{width:72px;height:72px;border-radius:var(--r-sm);object-fit:cover;border:2px solid var(--border);cursor:pointer;transition:transform .15s;}
+.photo-thumb:hover{transform:scale(1.05);}
+
+/* AGENDA */
+.agenda-card{background:white;border:1px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;display:flex;align-items:center;gap:14px;transition:box-shadow .2s;}
+.agenda-card:hover{box-shadow:0 4px 16px var(--shadow);}
+.agenda-date-box{color:white;border-radius:var(--r-sm);padding:8px 12px;text-align:center;min-width:52px;flex-shrink:0;}
+.agenda-day{font-size:22px;font-weight:600;font-family:'Cormorant Garamond',serif;line-height:1;}
+.agenda-month{font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;}
+
+/* PROV */
+.prov-card{background:white;border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:box-shadow .2s,transform .2s;}
+.prov-card:hover{box-shadow:0 6px 20px var(--shadow);transform:translateY(-2px);}
+.prov-avatar{width:48px;height:48px;border-radius:50%;background:var(--lino-dark);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px;border:2px solid var(--border);}
+
+/* PRESUP */
+.presup-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--lino);border:1px solid var(--border);margin-bottom:8px;}
+.presup-item.ganador{background:#e8f5e9;border-color:#81c784;}
+
+/* NOTA */
+.nota-card{border:1px solid var(--ocre-light);border-radius:var(--r-sm);padding:14px;position:relative;}
+.nota-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--ocre);border-radius:var(--r-sm) 0 0 var(--r-sm);}
+
+/* GASTO EXTRA ITEM */
+.gex-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);}
+.gex-item:last-child{border-bottom:none;}
+.gex-item:hover{background:rgba(242,234,216,.4);}
+
+/* CHART */
+.chart-bar-wrap{display:flex;flex-direction:column;gap:10px;}
+.chart-bar-row{display:flex;align-items:center;gap:12px;}
+.chart-bar-label{font-size:12px;color:var(--txt-mid);min-width:110px;}
+.chart-bar-track{flex:1;height:10px;background:var(--lino-dark);border-radius:5px;overflow:hidden;}
+.chart-bar-fill{height:100%;border-radius:5px;background:var(--siena);transition:width .6s ease;}
+.chart-bar-value{font-size:12px;color:var(--txt-mid);min-width:90px;text-align:right;}
+
+/* SECTION DIVIDER */
+.section-divider{display:flex;align-items:center;gap:12px;margin:24px 0 16px;}
+.section-divider-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--tierra);white-space:nowrap;}
+.section-divider-line{flex:1;height:1px;background:var(--border-dark);}
+
+/* EMPTY */
+.empty{text-align:center;padding:48px 20px;color:var(--txt-light);}
+.empty-icon{font-size:48px;margin-bottom:12px;opacity:.5;}
+.empty-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;}
+.empty-sub{font-size:13px;margin-top:6px;}
+
+/* TOAST */
+.toast-container{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px;}
+.toast{padding:12px 18px;border-radius:var(--r-sm);font-size:13px;font-weight:500;box-shadow:0 4px 16px var(--shadow-md);animation:toastIn .3s ease;display:flex;align-items:center;gap:8px;min-width:220px;}
+.toast.success{background:#2a7a3a;color:white;}
+.toast.error{background:var(--terracota);color:white;}
+.toast.info{background:var(--tierra);color:var(--lino);}
+@keyframes toastIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:999;display:none;align-items:center;justify-content:center;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:90vh;border-radius:8px;}
+.lightbox-close{position:absolute;top:16px;right:20px;color:white;font-size:28px;cursor:pointer;background:none;border:none;}
+
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--ocre-light);border-radius:3px;}
+.page{display:none;}
+.page.active{display:block;}
+
+/* HAMBURGER BUTTON - solo mobile */
+.hamburger{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--tierra);border:none;border-radius:10px;width:42px;height:42px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 2px 12px var(--shadow-md);}
+.hamburger span{display:block;width:20px;height:2px;background:var(--lino);border-radius:2px;transition:all .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* OVERLAY para cerrar el sidebar en mobile */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;}
+.sidebar-overlay.open{display:block;}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hamburger{display:flex;}
+  .sidebar{transform:translateX(-100%);transition:transform .28s ease;}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .topbar{padding:12px 16px 12px 64px;}
+  .topbar-title{font-size:20px;}
+  .topbar-date{display:none;}
+  .content{padding:16px;}
+  .grid-4{grid-template-columns:1fr 1fr;gap:10px;}
+  .grid-2{grid-template-columns:1fr;gap:14px;}
+  .grid-3{grid-template-columns:1fr;gap:14px;}
+  .stat-value{font-size:28px;}
+  .topbar-actions .btn-primary{font-size:12px;padding:6px 12px;}
+}
+@media (max-width: 420px) {
+  .grid-4{grid-template-columns:1fr 1fr;gap:8px;}
+  .stat-card{padding:14px;}
+  .content{padding:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">&#x2715;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+<div class="toast-container" id="toasts"></div>
+<input type="file" id="logo-upload-input" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Menú">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo" onclick="document.getElementById('logo-upload-input').click()" title="Click para cambiar el logo">
+    <div class="logo-img-wrap" id="sidebar-logo-img">&#x1F3E1;</div>
+    <div class="logo-text">
+      <h1>Villa Perereca</h1>
+      <p>Mantenimiento del Hogar</p>
+      <p class="logo-upload-hint">&#x2191; click para cambiar logo</p>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <div class="nav-item active" onclick="navTo('dashboard')"><span class="icon">&#x1F4CA;</span> Dashboard</div>
+    <div class="nav-item" onclick="navTo('trabajos')"><span class="icon">&#x1F527;</span> Trabajos <span class="nav-badge" id="badge-trabajos"></span></div>
+    <div class="nav-item" onclick="navTo('historial')"><span class="icon">&#x1F4CB;</span> Historial</div>
+    <div class="nav-item" onclick="navTo('agenda')"><span class="icon">&#x1F4C5;</span> Agenda <span class="nav-badge" id="badge-agenda"></span></div>
+    <div class="nav-section-label">Gesti&#xF3;n</div>
+    <div class="nav-item" onclick="navTo('proveedores')"><span class="icon">&#x1F477;</span> Proveedores</div>
+    <div class="nav-item" onclick="navTo('presupuestos')"><span class="icon">&#x1F4B0;</span> Presupuestos</div>
+    <div class="nav-item" onclick="navTo('gastos')"><span class="icon">&#x1F4C8;</span> Gastos</div>
+    <div class="nav-item" onclick="navTo('gastosextra')"><span class="icon">&#x26FD;</span> Gastos Extra</div>
+    <div class="nav-section-label">M&#xE1;s</div>
+    <div class="nav-item" onclick="navTo('notas')"><span class="icon">&#x1F4DD;</span> Notas</div>
+    <div class="nav-item" onclick="navTo('categorias')"><span class="icon">&#x1F3F7;&#xFE0F;</span> Categor&#xED;as</div>
+    <div class="nav-item" onclick="navTo('backup')"><span class="icon">&#x1F4BE;</span> Backup</div>
+  </nav>
+  <div class="sidebar-footer"><em>"La casa bien cuidada es un hogar bien vivido."</em></div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-title"><span id="topbar-icon">&#x1F4CA;</span><span id="topbar-title">Dashboard</span></div>
+    <div class="topbar-actions">
+      <span class="topbar-date" id="topbar-date"></span>
+      <button class="btn btn-primary btn-sm" onclick="openModalNuevoTrabajo()">+ Nuevo Trabajo</button>
+    </div>
+  </div>
+  <div class="content">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="grid-4" style="margin-bottom:24px">
+      <div class="stat-card siena"><div class="stat-label">Trabajos Activos</div><div class="stat-value" id="dash-activos">0</div><div class="stat-sub">En curso o pendientes</div><div class="stat-icon">&#x1F527;</div></div>
+      <div class="stat-card salvia"><div class="stat-label">Completados</div><div class="stat-value" id="dash-hechos">0</div><div class="stat-sub">Historial completo</div><div class="stat-icon">&#x2705;</div></div>
+      <div class="stat-card ocre"><div class="stat-label">Gasto Total</div><div class="stat-value" id="dash-gasto" style="font-size:24px">$0</div><div class="stat-sub">Trabajos + insumos</div><div class="stat-icon">&#x1F4B0;</div></div>
+      <div class="stat-card terracota"><div class="stat-label">Urgentes</div><div class="stat-value" id="dash-urgentes">0</div><div class="stat-sub">Requieren atenci&#xF3;n</div><div class="stat-icon">&#x1F6A8;</div></div>
+    </div>
+    <div class="grid-2" style="margin-bottom:24px">
+      <div class="card"><div class="card-header"><div class="card-title">&#xDA;ltimos Trabajos</div><button class="btn btn-ghost btn-sm" onclick="navTo('trabajos')">Ver todos</button></div><div id="dash-ultimos"></div></div>
+      <div class="card"><div class="card-header"><div class="card-title">Pr&#xF3;ximos en Agenda</div><button class="btn btn-ghost btn-sm" onclick="navTo('agenda')">Ver agenda</button></div><div id="dash-proximos"></div></div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title">Gasto por Categor&#xED;a</div></div><div id="dash-categorias"></div></div>
+  </div>
+
+  <!-- TRABAJOS -->
+  <div class="page" id="page-trabajos">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <select class="form-control" id="filtro-cat-trabajos" style="width:160px" onchange="renderTrab()"><option value="">Todas las categor&#xED;as</option></select>
+        <select class="form-control" id="filtro-estado-trabajos" style="width:140px" onchange="renderTrab()">
+          <option value="">Todos los estados</option><option>pendiente</option><option>en curso</option><option>hecho</option>
+        </select>
+        <select class="form-control" id="filtro-prio-trabajos" style="width:140px" onchange="renderTrab()">
+          <option value="">Toda prioridad</option><option>baja</option><option>media</option><option>alta</option><option>urgente</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="openModalNuevoTrabajo()">+ Agregar Trabajo</button>
+    </div>
+    <div id="trab-list"></div>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div class="page" id="page-historial">
+    <div class="filters-bar">
+      <span class="filter-label">Filtrar:</span>
+      <select class="form-control" id="filtro-cat-hist" style="width:160px" onchange="renderHistorial()"><option value="">Todas las categor&#xED;as</option></select>
+      <select class="form-control" id="filtro-estado-hist" style="width:140px" onchange="renderHistorial()">
+        <option value="">Todos los estados</option><option>pendiente</option><option>en curso</option><option>hecho</option>
+      </select>
+      <input type="month" class="form-control" id="filtro-mes-hist" style="width:150px" onchange="renderHistorial()">
+      <button class="btn btn-ghost btn-sm" onclick="clearFiltrosHist()">Limpiar</button>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table><thead><tr><th>Fecha</th><th>Categor&#xED;a</th><th>Descripci&#xF3;n</th><th>Proveedor</th><th>Costo</th><th>Estado</th><th>Prioridad</th><th></th></tr></thead>
+        <tbody id="historial-body"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="page" id="page-agenda">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <p style="color:var(--txt-light);font-size:13px">Pr&#xF3;ximos mantenimientos programados</p>
+      <button class="btn btn-primary" onclick="openModalNuevoEvento()">+ Agendar Mantenimiento</button>
+    </div>
+    <div id="agenda-list"></div>
+  </div>
+
+  <!-- PROVEEDORES -->
+  <div class="page" id="page-proveedores">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input type="text" class="form-control" id="filtro-prov-buscar" placeholder="Buscar..." style="width:200px" oninput="renderProveedores()">
+        <select class="form-control" id="filtro-prov-rubro" style="width:160px" onchange="renderProveedores()"><option value="">Todos los rubros</option></select>
+      </div>
+      <button class="btn btn-primary" onclick="openModalNuevoProveedor()">+ Agregar Proveedor</button>
+    </div>
+    <div class="grid-3" id="proveedores-grid"></div>
+  </div>
+
+  <!-- PRESUPUESTOS -->
+  <div class="page" id="page-presupuestos">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <p style="color:var(--txt-light);font-size:13px">Presupuestos por trabajo</p>
+      <button class="btn btn-primary" onclick="openModalNuevoPresupuesto()">+ Nuevo Presupuesto</button>
+    </div>
+    <div id="presupuestos-list"></div>
+  </div>
+
+  <!-- GASTOS -->
+  <div class="page" id="page-gastos">
+    <div class="filters-bar">
+      <span class="filter-label">Per&#xED;odo:</span>
+      <select class="form-control" id="filtro-gasto-periodo" style="width:160px" onchange="renderGastos()">
+        <option value="todo">Todo el tiempo</option><option value="anio">Este a&#xF1;o</option><option value="mes">Este mes</option><option value="trim">Este trimestre</option>
+      </select>
+    </div>
+    <div class="grid-2" style="margin-bottom:24px">
+      <div class="stat-card siena"><div class="stat-label">Gasto Total Per&#xED;odo</div><div class="stat-value" id="gasto-total-periodo" style="font-size:26px">$0</div><div class="stat-icon">&#x1F4B0;</div></div>
+      <div class="stat-card ocre"><div class="stat-label">Trabajos con costo</div><div class="stat-value" id="gasto-total-trabajos">0</div><div class="stat-icon">&#x2705;</div></div>
+    </div>
+    <div class="card"><div class="card-header"><div class="card-title">Por Categor&#xED;a</div></div><div id="gastos-por-cat"></div></div>
+  </div>
+
+  <!-- GASTOS EXTRA -->
+  <div class="page" id="page-gastosextra">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+      <p style="color:var(--txt-light);font-size:13px">Nafta, tanza, aceite, mantenimiento de m&#xE1;quinas y otros insumos</p>
+      <button class="btn btn-primary" onclick="openModalNuevoGastoExtra()">+ Registrar Gasto</button>
+    </div>
+    <div class="grid-2" style="margin-bottom:24px">
+      <div class="stat-card siena"><div class="stat-label">Total Gastos Extra</div><div class="stat-value" id="gex-total" style="font-size:26px">$0</div><div class="stat-icon">&#x26FD;</div></div>
+      <div class="stat-card ocre"><div class="stat-label">Registros</div><div class="stat-value" id="gex-count">0</div><div class="stat-icon">&#x1F4DD;</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Historial de Insumos</div>
+        <select class="form-control" id="filtro-gex-tipo" style="width:200px" onchange="renderGastosExtra()">
+          <option value="">Todos los tipos</option>
+          <option>Nafta tracto</option><option>Nafta bordeadora</option>
+          <option>Tanza</option><option>Aceite</option>
+          <option>Mantenimiento</option><option>Repuesto</option><option>Otro insumo</option>
+        </select>
+      </div>
+      <div id="gastosextra-list"></div>
+    </div>
+  </div>
+
+  <!-- NOTAS -->
+  <div class="page" id="page-notas">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+      <p style="color:var(--txt-light);font-size:13px">Notas libres y recordatorios</p>
+      <button class="btn btn-primary" onclick="openModalNuevaNota()">+ Nueva Nota</button>
+    </div>
+    <div class="grid-2" id="notas-grid"></div>
+  </div>
+
+  <!-- CATEGORIAS -->
+  <div class="page" id="page-categorias">
+    <p style="color:var(--txt-light);font-size:13px;margin-bottom:20px">Administr&#xE1; tus categor&#xED;as. Las del sistema no se pueden eliminar.</p>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><div class="card-title">Categor&#xED;as del sistema</div></div>
+      <div id="cats-sistema"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><div class="card-title">Categor&#xED;as personalizadas</div></div>
+      <div id="cats-custom" style="margin-bottom:16px"></div>
+      <div style="border-top:1px solid var(--border);padding-top:14px">
+        <div class="form-label" style="margin-bottom:8px">Nueva categor&#xED;a</div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input type="text" class="form-control" id="new-cat-icon" placeholder="&#x1F3F7;" style="width:60px;text-align:center;font-size:18px">
+          <input type="text" class="form-control" id="new-cat-label" placeholder="Nombre de la categor&#xED;a" style="width:240px">
+          <button class="btn btn-primary" onclick="agregarCategoria()">+ Agregar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKUP -->
+  <div class="page" id="page-backup">
+    <div class="grid-2">
+      <div class="card"><div class="card-header"><div class="card-title">&#x1F4C5; Exportar Datos</div></div><p style="font-size:13px;color:var(--txt-mid);margin-bottom:16px">Descarg&#xE1; una copia completa en formato JSON.</p><button class="btn btn-primary" onclick="exportarJSON()">Descargar backup.json</button></div>
+      <div class="card"><div class="card-header"><div class="card-title">&#x1F504; Importar Datos</div></div><p style="font-size:13px;color:var(--txt-mid);margin-bottom:16px">Restaur&#xE1; un backup previo. <strong style="color:var(--terracota)">Reemplaza todos los datos actuales.</strong></p><input type="file" id="import-file" accept=".json" style="display:none" onchange="importarJSON(event)"><button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">Seleccionar archivo...</button></div>
+    </div>
+    <div class="card" style="margin-top:20px"><div class="card-header"><div class="card-title">&#x1F4CA; Estad&#xED;sticas</div></div><div id="backup-stats" class="grid-4"></div></div>
+    <div class="card" style="margin-top:20px;border-color:var(--terracota)"><div class="card-header"><div class="card-title" style="color:var(--terracota)">&#x26A0;&#xFE0F; Zona de peligro</div></div><p style="font-size:13px;color:var(--txt-mid);margin-bottom:16px">Borrar todos los datos permanentemente.</p><button class="btn btn-danger" onclick="borrarTodo()">Borrar todos los datos</button></div>
+  </div>
+
+  </div><!-- /content -->
+</main>
+</div><!-- /app -->
+
+<!-- MODAL TRABAJO -->
+<div class="modal-overlay" id="modal-trabajo">
+<div class="modal">
+  <div class="modal-header"><div class="modal-title" id="modal-trabajo-title">Nuevo Trabajo</div><button class="btn-close" onclick="closeModal('modal-trabajo')">&#x2715;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="trab-id">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Categor&#xED;a *</label><select class="form-control" id="trab-cat"></select></div>
+      <div class="form-group"><label class="form-label">Fecha *</label><input type="date" class="form-control" id="trab-fecha"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Descripci&#xF3;n *</label><textarea class="form-control" id="trab-desc" placeholder="Describ&#xED; el trabajo a realizar..."></textarea></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Proveedor / Contacto</label><input type="text" class="form-control" id="trab-prov" placeholder="Nombre o empresa"></div>
+      <div class="form-group"><label class="form-label">Costo (ARS)</label><input type="number" class="form-control" id="trab-costo" placeholder="0"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Estado</label><select class="form-control" id="trab-estado"><option value="pendiente">Pendiente</option><option value="en curso">En curso</option><option value="hecho">Hecho</option></select></div>
+      <div class="form-group"><label class="form-label">Prioridad</label><select class="form-control" id="trab-prio"><option value="baja">Baja</option><option value="media">Media</option><option value="alta">Alta</option><option value="urgente">Urgente</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Notas adicionales</label><textarea class="form-control" id="trab-notas" placeholder="Observaciones, materiales, medidas..." style="min-height:60px"></textarea></div>
+    <div class="form-group">
+      <label class="form-label">Fotos</label>
+      <div id="trab-fotos-preview" class="photo-grid"></div>
+      <input type="file" id="trab-foto-input" accept="image/*" multiple style="display:none" onchange="handleFotos(event)">
+      <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px" onclick="document.getElementById('trab-foto-input').click()">&#x1F4F7; Agregar fotos</button>
+    </div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-trabajo')">Cancelar</button><button class="btn btn-primary" onclick="guardarTrabajo()">Guardar</button></div>
+</div>
+</div>
+
+<!-- MODAL PROVEEDOR -->
+<div class="modal-overlay" id="modal-proveedor">
+<div class="modal">
+  <div class="modal-header"><div class="modal-title" id="modal-prov-title">Nuevo Proveedor</div><button class="btn-close" onclick="closeModal('modal-proveedor')">&#x2715;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="prov-id">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nombre *</label><input type="text" class="form-control" id="prov-nombre" placeholder="Nombre completo"></div>
+      <div class="form-group"><label class="form-label">Tel&#xE9;fono</label><input type="text" class="form-control" id="prov-tel" placeholder="+54 11 ..."></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Rubro / Especialidad</label><select class="form-control" id="prov-rubro"></select></div>
+      <div class="form-group"><label class="form-label">Calificaci&#xF3;n</label>
+        <div class="stars" id="prov-stars-input">
+          <span class="star" onclick="setProvStar(1)">&#x2605;</span><span class="star" onclick="setProvStar(2)">&#x2605;</span>
+          <span class="star" onclick="setProvStar(3)">&#x2605;</span><span class="star" onclick="setProvStar(4)">&#x2605;</span>
+          <span class="star" onclick="setProvStar(5)">&#x2605;</span>
+        </div>
+        <input type="hidden" id="prov-calif" value="0">
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Notas</label><textarea class="form-control" id="prov-notas" placeholder="Observaciones, horarios, recomendaciones..."></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-proveedor')">Cancelar</button><button class="btn btn-primary" onclick="guardarProveedor()">Guardar</button></div>
+</div>
+</div>
+
+<!-- MODAL EVENTO -->
+<div class="modal-overlay" id="modal-evento">
+<div class="modal">
+  <div class="modal-header"><div class="modal-title">Nuevo Mantenimiento</div><button class="btn-close" onclick="closeModal('modal-evento')">&#x2715;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="evento-id">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">T&#xED;tulo *</label><input type="text" class="form-control" id="evento-titulo" placeholder="Ej: Revisi&#xF3;n anual gas"></div>
+      <div class="form-group"><label class="form-label">Fecha *</label><input type="date" class="form-control" id="evento-fecha"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Categor&#xED;a</label><select class="form-control" id="evento-cat"></select></div>
+      <div class="form-group"><label class="form-label">Frecuencia</label><select class="form-control" id="evento-freq"><option value="">Sin repetici&#xF3;n</option><option>mensual</option><option>trimestral</option><option>semestral</option><option>anual</option></select></div>
+    </div>
+    <div class="form-group"><label class="form-label">Descripci&#xF3;n</label><textarea class="form-control" id="evento-desc" placeholder="Detalles del mantenimiento..."></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-evento')">Cancelar</button><button class="btn btn-primary" onclick="guardarEvento()">Guardar</button></div>
+</div>
+</div>
+
+<!-- MODAL PRESUPUESTO -->
+<div class="modal-overlay" id="modal-presupuesto">
+<div class="modal">
+  <div class="modal-header"><div class="modal-title" id="modal-presup-title">Presupuestos</div><button class="btn-close" onclick="closeModal('modal-presupuesto')">&#x2715;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="presup-trab-id">
+    <div id="presup-items-list" style="margin-bottom:16px"></div>
+    <div class="card" style="background:var(--lino);border-style:dashed">
+      <div style="font-size:11px;font-weight:500;color:var(--txt-mid);margin-bottom:10px;letter-spacing:.08em;text-transform:uppercase">+ Agregar presupuesto</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Proveedor</label><input type="text" class="form-control" id="np-prov" placeholder="Nombre o empresa"></div>
+        <div class="form-group"><label class="form-label">Monto (ARS)</label><input type="number" class="form-control" id="np-monto" placeholder="0"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Notas</label><input type="text" class="form-control" id="np-notas" placeholder="Incluye materiales, plazo, etc."></div>
+      <button class="btn btn-secondary btn-sm" onclick="agregarPresupItem()">Agregar</button>
+    </div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-presupuesto')">Cerrar</button></div>
+</div>
+</div>
+
+<!-- MODAL GASTO EXTRA -->
+<div class="modal-overlay" id="modal-gastosextra">
+<div class="modal">
+  <div class="modal-header"><div class="modal-title" id="modal-gex-title">Registrar Gasto Extra</div><button class="btn-close" onclick="closeModal('modal-gastosextra')">&#x2715;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="gex-id">
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Tipo *</label>
+        <select class="form-control" id="gex-tipo">
+          <option>Nafta tracto</option><option>Nafta bordeadora</option>
+          <option>Tanza</option><option>Aceite</option>
+          <option>Mantenimiento</option><option>Repuesto</option><option>Otro insumo</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Fecha *</label><input type="date" class="form-control" id="gex-fecha"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Monto (ARS) *</label><input type="number" class="form-control" id="gex-monto" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Cantidad / Litros</label><input type="text" class="form-control" id="gex-cantidad" placeholder="Ej: 5 lts, 2 rollos"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Descripci&#xF3;n / Notas</label><textarea class="form-control" id="gex-desc" placeholder="Detalle del gasto..." style="min-height:60px"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-gastosextra')">Cancelar</button><button class="btn btn-primary" onclick="guardarGastoExtra()">Guardar</button></div>
+</div>
+</div>
+
+<!-- MODAL NOTA -->
+<div class="modal-overlay" id="modal-nota">
+<div class="modal">
+  <div class="modal-header"><div class="modal-title" id="modal-nota-title">Nueva Nota</div><button class="btn-close" onclick="closeModal('modal-nota')">&#x2715;</button></div>
+  <div class="modal-body">
+    <input type="hidden" id="nota-id">
+    <div class="form-group"><label class="form-label">T&#xED;tulo *</label><input type="text" class="form-control" id="nota-titulo" placeholder="T&#xED;tulo de la nota"></div>
+    <div class="form-group"><label class="form-label">Contenido</label><textarea class="form-control" id="nota-contenido" placeholder="Escrib&#xED; tu nota aqu&#xED;..." style="min-height:140px"></textarea></div>
+    <div class="form-group">
+      <label class="form-label">Color</label>
+      <div style="display:flex;gap:8px;margin-top:4px">
+        <div onclick="setNotaColor('#fffdf5')" style="width:28px;height:28px;border-radius:50%;background:#fffdf5;border:2px solid var(--ocre);cursor:pointer;" title="Lino"></div>
+        <div onclick="setNotaColor('#f5fff5')" style="width:28px;height:28px;border-radius:50%;background:#f5fff5;border:2px solid var(--salvia);cursor:pointer;" title="Salvia"></div>
+        <div onclick="setNotaColor('#fff5f5')" style="width:28px;height:28px;border-radius:50%;background:#fff5f5;border:2px solid var(--terracota);cursor:pointer;" title="Terracota"></div>
+        <div onclick="setNotaColor('#f5f8ff')" style="width:28px;height:28px;border-radius:50%;background:#f5f8ff;border:2px solid #7090d0;cursor:pointer;" title="Azul"></div>
+      </div>
+      <input type="hidden" id="nota-color" value="#fffdf5">
+    </div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-ghost" onclick="closeModal('modal-nota')">Cancelar</button><button class="btn btn-primary" onclick="guardarNota()">Guardar</button></div>
+</div>
+</div>
+
+<script>
+// ── CATEGORIAS BASE ──
+const CATS_BASE=[
+  {id:'pintura',label:'Pintura',icon:'🖌️'},
+  {id:'cesped',label:'Césped',icon:'🌿'},
+  {id:'jardin',label:'Jardín',icon:'🌳'},
+  {id:'electrico',label:'Electricista',icon:'⚡'},
+  {id:'plomero',label:'Plomero',icon:'🔩'},
+  {id:'techista',label:'Techista',icon:'🏠'},
+  {id:'herrero',label:'Herrero',icon:'⚒️'},
+  {id:'albanil',label:'Albañil',icon:'🧱'},
+  {id:'camaras',label:'Cámaras',icon:'📷'},
+  {id:'fumigacion',label:'Fumigación',icon:'🪲'},
+  {id:'poda',label:'Poda',icon:'✂️'},
+];
+
+let tempFotos=[];
+
+function load(k,d){try{return JSON.parse(localStorage.getItem('vp_'+k))||d;}catch{return d;}}
+function save(k,v){localStorage.setItem('vp_'+k,JSON.stringify(v));}
+
+function getCats(){return[...CATS_BASE,...load('cats_custom',[])];}
+function catIcon(id){return(getCats().find(c=>c.id===id)||{icon:'🔧'}).icon;}
+function catLabel(id){return(getCats().find(c=>c.id===id)||{label:id}).label;}
+
+function getData(){return{trabajos:load('trabajos',[]),proveedores:load('proveedores',[]),eventos:load('eventos',[]),notas:load('notas',[]),gastosextra:load('gastosextra',[])};}
+
+const ICONS={dashboard:'📊',trabajos:'🔧',historial:'📋',agenda:'📅',proveedores:'👷',presupuestos:'💰',gastos:'📈',gastosextra:'⛽',notas:'📝',categorias:'🏷️',backup:'💾'};
+const TITLES={dashboard:'Dashboard',trabajos:'Trabajos',historial:'Historial',agenda:'Agenda',proveedores:'Proveedores',presupuestos:'Presupuestos',gastos:'Gastos',gastosextra:'Gastos Extra',notas:'Notas',categorias:'Categorías',backup:'Backup'};
+let curPage='dashboard';
+
+function navTo(p){
+  document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(e=>e.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const ni=document.querySelector(`.nav-item[onclick="navTo('${p}')"]`);
+  if(ni) ni.classList.add('active');
+  document.getElementById('topbar-icon').textContent=ICONS[p]||'📋';
+  document.getElementById('topbar-title').textContent=TITLES[p]||p;
+  curPage=p; renderPage(p);
+  closeSidebar(); // cierra en mobile
+}
+function renderPage(p){
+  if(p==='dashboard') renderDashboard();
+  else if(p==='trabajos') renderTrab();
+  else if(p==='historial') renderHistorial();
+  else if(p==='agenda') renderAgenda();
+  else if(p==='proveedores') renderProveedores();
+  else if(p==='presupuestos') renderPresupuestos();
+  else if(p==='gastos') renderGastos();
+  else if(p==='gastosextra') renderGastosExtra();
+  else if(p==='notas') renderNotas();
+  else if(p==='categorias') renderCategorias();
+  else if(p==='backup') renderBackup();
+}
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function fmtARS(n){if(!n&&n!==0) return '—'; return '$'+Number(n).toLocaleString('es-AR');}
+function fmtF(f){if(!f) return '—'; const[y,m,d]=f.split('-'); return `${d} ${'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ')[parseInt(m)-1]} ${y}`;}
+const MESES='Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ');
+function bEst(e){const m={pendiente:'badge-pendiente','en curso':'badge-en-curso',hecho:'badge-hecho'};return `<span class="badge ${m[e]||''}">${e}</span>`;}
+function bPrio(p){const m={baja:'badge-baja',media:'badge-media',alta:'badge-alta',urgente:'badge-urgente'};return `<span class="badge ${m[p]||''}">${p}</span>`;}
+function toast(msg,t='info'){const c=document.getElementById('toasts');const el=document.createElement('div');el.className=`toast ${t}`;el.innerHTML=msg;c.appendChild(el);setTimeout(()=>el.remove(),3200);}
+
+function updateDate(){const D=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],M=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],n=new Date();document.getElementById('topbar-date').textContent=`${D[n.getDay()]}, ${n.getDate()} de ${M[n.getMonth()]} de ${n.getFullYear()}`;}
+
+function initCatSelects(){
+  const cats=getCats();
+  const opts=cats.map(c=>`<option value="${c.id}">${c.icon} ${c.label}</option>`).join('');
+  ['trab-cat','evento-cat','prov-rubro'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=opts;});
+  ['filtro-cat-trabajos','filtro-cat-hist'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML='<option value="">Todas las categorías</option>'+opts;});
+  const pr=document.getElementById('filtro-prov-rubro');
+  if(pr) pr.innerHTML='<option value="">Todos los rubros</option>'+opts;
+}
+
+function updateBadges(){
+  const{trabajos,eventos}=getData();
+  const a=trabajos.filter(t=>t.estado!=='hecho').length;
+  const ba=document.getElementById('badge-trabajos');ba.textContent=a||'';ba.style.display=a?'':'none';
+  const hoy=new Date().toISOString().slice(0,10);
+  const e=eventos.filter(e=>e.fecha>=hoy).length;
+  const be=document.getElementById('badge-agenda');be.textContent=e||'';be.style.display=e?'':'none';
+}
+
+// ── LOGO ──
+function handleLogoUpload(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{save('logo',e.target.result);renderLogo(e.target.result);toast('✅ Logo actualizado','success');};
+  r.readAsDataURL(file);ev.target.value='';
+}
+function renderLogo(data){
+  const el=document.getElementById('sidebar-logo-img');
+  el.innerHTML=data?`<img src="${data}" alt="logo">`:'🏡';
+}
+
+// ── DASHBOARD ──
+function renderDashboard(){
+  const{trabajos,eventos,gastosextra}=getData();
+  const activos=trabajos.filter(t=>t.estado!=='hecho');
+  const hechos=trabajos.filter(t=>t.estado==='hecho');
+  const urgentes=trabajos.filter(t=>t.prioridad==='urgente'&&t.estado!=='hecho');
+  const totTrab=trabajos.filter(t=>t.costo).reduce((s,t)=>s+parseFloat(t.costo||0),0);
+  const totExtra=gastosextra.reduce((s,g)=>s+parseFloat(g.monto||0),0);
+  document.getElementById('dash-activos').textContent=activos.length;
+  document.getElementById('dash-hechos').textContent=hechos.length;
+  document.getElementById('dash-urgentes').textContent=urgentes.length;
+  document.getElementById('dash-gasto').textContent=fmtARS(totTrab+totExtra);
+  // ultimos trabajos
+  const ul=[...trabajos].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).slice(0,5);
+  const du=document.getElementById('dash-ultimos');
+  if(!ul.length){du.innerHTML=`<div class="empty"><div class="empty-icon">🪴</div><div class="empty-text">Aún no hay trabajos</div></div>`;}
+  else{du.innerHTML=`<div class="timeline">${ul.map((t,i)=>`<div class="timeline-item">${i<ul.length-1?'<div class="timeline-line"></div>':''}<div class="timeline-dot">${catIcon(t.categoria)}</div><div style="flex:1"><div style="font-size:11px;color:var(--txt-light)">${fmtF(t.fecha)}</div><div style="font-size:14px;font-weight:500">${t.descripcion?.slice(0,50)||'Sin descripción'}</div><div style="display:flex;gap:6px;margin-top:4px">${bEst(t.estado)} ${bPrio(t.prioridad)}</div></div></div>`).join('')}</div>`;}
+  // proximos
+  const hoy=new Date().toISOString().slice(0,10);
+  const prox=eventos.filter(e=>e.fecha>=hoy).sort((a,b)=>a.fecha.localeCompare(b.fecha)).slice(0,4);
+  const dp=document.getElementById('dash-proximos');
+  if(!prox.length){dp.innerHTML=`<div class="empty"><div class="empty-icon">📅</div><div class="empty-text">Sin eventos próximos</div></div>`;}
+  else{dp.innerHTML=`<div style="display:flex;flex-direction:column;gap:10px">${prox.map(e=>{const[y,m,d]=e.fecha.split('-');return`<div class="agenda-card"><div class="agenda-date-box" style="background:var(--salvia)"><div class="agenda-day">${d}</div><div class="agenda-month">${MESES[parseInt(m)-1]}</div></div><div><div style="font-size:14px;font-weight:500">${e.titulo}</div><div style="font-size:12px;color:var(--txt-light)">${catIcon(e.categoria)} ${catLabel(e.categoria)}</div></div></div>`;}).join('')}</div>`;}
+  // gastos cat
+  const gc={};getCats().forEach(c=>gc[c.id]=0);
+  trabajos.filter(t=>t.costo).forEach(t=>{gc[t.categoria]=(gc[t.categoria]||0)+parseFloat(t.costo||0);});
+  const cats=Object.entries(gc).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const maxV=cats[0]?.[1]||1;
+  const dc=document.getElementById('dash-categorias');
+  if(!cats.length){dc.innerHTML=`<div class="empty"><div class="empty-text">Sin gastos registrados</div></div>`;}
+  else{dc.innerHTML=`<div class="chart-bar-wrap">${cats.map(([id,v])=>`<div class="chart-bar-row"><div class="chart-bar-label">${catIcon(id)} ${catLabel(id)}</div><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${(v/maxV*100).toFixed(1)}%"></div></div><div class="chart-bar-value">${fmtARS(v)}</div></div>`).join('')}</div>`;}
+}
+
+// ── TRABAJOS ──
+function renderTrab(){
+  const{trabajos}=getData();
+  const cF=document.getElementById('filtro-cat-trabajos')?.value||'';
+  const eF=document.getElementById('filtro-estado-trabajos')?.value||'';
+  const pF=document.getElementById('filtro-prio-trabajos')?.value||'';
+  let list=trabajos;
+  if(cF) list=list.filter(t=>t.categoria===cF);
+  if(eF) list=list.filter(t=>t.estado===eF);
+  if(pF) list=list.filter(t=>t.prioridad===pF);
+  list=list.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+  const el=document.getElementById('trab-list');
+  if(!list.length){el.innerHTML=`<div class="empty"><div class="empty-icon">🔧</div><div class="empty-text">No hay trabajos con esos filtros</div></div>`;return;}
+  el.innerHTML=`<div style="display:flex;flex-direction:column;gap:12px">${list.map(t=>`<div class="card" style="padding:16px"><div style="display:flex;align-items:flex-start;gap:12px"><div style="font-size:28px;line-height:1">${catIcon(t.categoria)}</div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px"><span class="cat-tag">${catLabel(t.categoria)}</span>${bEst(t.estado)} ${bPrio(t.prioridad)}</div><div style="font-size:15px;font-weight:500">${t.descripcion||'Sin descripción'}</div><div style="font-size:12px;color:var(--txt-light);margin-top:2px">📅 ${fmtF(t.fecha)}${t.proveedor?` · 👷 ${t.proveedor}`:''}${t.costo?` · 💰 ${fmtARS(t.costo)}`:''}</div>${t.notas?`<div style="font-size:12px;color:var(--txt-mid);margin-top:4px;font-style:italic">📝 ${t.notas}</div>`:''}${t.fotos?.length?`<div class="photo-grid" style="margin-top:8px">${t.fotos.map(f=>`<img class="photo-thumb" src="${f}" onclick="openLightbox('${f}')">`).join('')}</div>`:''}</div><div style="display:flex;gap:6px;flex-shrink:0"><button class="btn btn-ghost btn-xs" onclick="editarTrabajo('${t.id}')">✏️</button><button class="btn btn-ghost btn-xs" onclick="borrarTrabajo('${t.id}')">🗑️</button></div></div></div>`).join('')}</div>`;
+}
+
+// ── HISTORIAL ──
+function renderHistorial(){
+  const{trabajos}=getData();
+  const cF=document.getElementById('filtro-cat-hist')?.value||'';
+  const eF=document.getElementById('filtro-estado-hist')?.value||'';
+  const mF=document.getElementById('filtro-mes-hist')?.value||'';
+  let list=trabajos;
+  if(cF) list=list.filter(t=>t.categoria===cF);
+  if(eF) list=list.filter(t=>t.estado===eF);
+  if(mF) list=list.filter(t=>t.fecha?.startsWith(mF));
+  list=list.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+  const tb=document.getElementById('historial-body');
+  if(!list.length){tb.innerHTML=`<tr><td colspan="8" style="text-align:center;padding:32px;color:var(--txt-light);font-style:italic">Sin registros</td></tr>`;return;}
+  tb.innerHTML=list.map(t=>`<tr><td style="white-space:nowrap">${fmtF(t.fecha)}</td><td><span class="cat-tag">${catIcon(t.categoria)} ${catLabel(t.categoria)}</span></td><td style="max-width:200px">${t.descripcion||'—'}</td><td>${t.proveedor||'—'}</td><td style="white-space:nowrap;font-weight:500">${fmtARS(t.costo)}</td><td>${bEst(t.estado)}</td><td>${bPrio(t.prioridad)}</td><td><button class="btn btn-ghost btn-xs" onclick="editarTrabajo('${t.id}')">✏️</button> <button class="btn btn-ghost btn-xs" onclick="borrarTrabajo('${t.id}')">🗑️</button></td></tr>`).join('');
+}
+function clearFiltrosHist(){['filtro-cat-hist','filtro-estado-hist','filtro-mes-hist'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});renderHistorial();}
+
+// ── AGENDA ──
+function renderAgenda(){
+  const{eventos}=getData();
+  const hoy=new Date().toISOString().slice(0,10);
+  const sorted=eventos.sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const el=document.getElementById('agenda-list');
+  if(!sorted.length){el.innerHTML=`<div class="empty"><div class="empty-icon">📅</div><div class="empty-text">No hay mantenimientos agendados</div></div>`;return;}
+  const fut=sorted.filter(e=>e.fecha>=hoy),pas=sorted.filter(e=>e.fecha<hoy);
+  let html='';
+  if(fut.length) html+=`<div class="section-divider"><div class="section-divider-title">Próximos</div><div class="section-divider-line"></div></div><div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">${fut.map(e=>agCard(e,'var(--siena)')).join('')}</div>`;
+  if(pas.length) html+=`<div class="section-divider"><div class="section-divider-title" style="color:var(--txt-light)">Pasados</div><div class="section-divider-line"></div></div><div style="display:flex;flex-direction:column;gap:10px;opacity:.65">${[...pas].reverse().map(e=>agCard(e,'var(--txt-light)')).join('')}</div>`;
+  el.innerHTML=html;
+}
+function agCard(e,color){const[y,m,d]=e.fecha.split('-');return`<div class="agenda-card"><div class="agenda-date-box" style="background:${color}"><div class="agenda-day">${d}</div><div class="agenda-month">${MESES[parseInt(m)-1]}</div></div><div style="flex:1"><div style="font-size:14px;font-weight:500">${e.titulo}</div><div style="font-size:12px;color:var(--txt-light)">${catIcon(e.categoria)} ${catLabel(e.categoria)}${e.frecuencia?' · 🔄 '+e.frecuencia:''}${e.descripcion?' — '+e.descripcion.slice(0,50):''}</div></div><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-xs" onclick="editarEvento('${e.id}')">✏️</button><button class="btn btn-ghost btn-xs" onclick="borrarEvento('${e.id}')">🗑️</button></div></div>`;}
+
+// ── PROVEEDORES ──
+function renderProveedores(){
+  const{proveedores}=getData();
+  const b=document.getElementById('filtro-prov-buscar')?.value?.toLowerCase()||'';
+  const r=document.getElementById('filtro-prov-rubro')?.value||'';
+  let list=proveedores;
+  if(b) list=list.filter(p=>p.nombre?.toLowerCase().includes(b)||p.notas?.toLowerCase().includes(b));
+  if(r) list=list.filter(p=>p.rubro===r);
+  const el=document.getElementById('proveedores-grid');
+  if(!list.length){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">👷</div><div class="empty-text">No hay proveedores</div></div>`;return;}
+  el.innerHTML=list.map(p=>`<div class="prov-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div class="prov-avatar">${catIcon(p.rubro)||'👷'}</div><div style="display:flex;gap:4px"><button class="btn btn-ghost btn-xs" onclick="editarProveedor('${p.id}')">✏️</button><button class="btn btn-ghost btn-xs" onclick="borrarProveedor('${p.id}')">🗑️</button></div></div><div style="font-size:15px;font-weight:500;color:var(--txt-dark)">${p.nombre}</div><div style="font-size:11px;color:var(--txt-light);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px">${catLabel(p.rubro)}</div>${p.telefono?`<div style="font-size:13px;color:var(--siena);font-weight:500">📞 ${p.telefono}</div>`:''}<div style="display:flex;gap:2px;margin-top:8px">${'★'.repeat(p.calificacion||0).split('').map(()=>`<span style="font-size:14px;color:var(--ocre)">★</span>`).join('')}${'☆'.repeat(5-(p.calificacion||0)).split('').map(()=>`<span style="font-size:14px;color:#ddd">☆</span>`).join('')}</div>${p.notas?`<div style="font-size:12px;color:var(--txt-light);margin-top:8px;font-style:italic">${p.notas}</div>`:''}</div>`).join('');
+}
+
+// ── PRESUPUESTOS ──
+function renderPresupuestos(){
+  const{trabajos}=getData();
+  const el=document.getElementById('presupuestos-list');
+  if(!trabajos.length){el.innerHTML=`<div class="empty"><div class="empty-icon">💰</div><div class="empty-text">Registrá trabajos primero</div></div>`;return;}
+  el.innerHTML=`<div style="display:flex;flex-direction:column;gap:16px">${trabajos.map(t=>{const pr=t.presupuestos||[];return`<div class="card"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><span style="font-size:20px">${catIcon(t.categoria)}</span><div><div style="font-size:14px;font-weight:500">${t.descripcion?.slice(0,60)||'Sin descripción'}</div><div style="font-size:11px;color:var(--txt-light)">${fmtF(t.fecha)}</div></div><button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="openModalPresupuestosFor('${t.id}')">+ Presupuestos</button></div>${pr.length?`<div>${pr.map(p=>`<div class="presup-item ${p.ganador?'ganador':''}"><div style="flex:1"><div style="font-size:13px;font-weight:500;${p.ganador?'color:#2a7a3a':''}">${p.proveedor||'Sin nombre'}</div>${p.notas?`<div style="font-size:11px;color:var(--txt-light)">${p.notas}</div>`:''}</div><div style="font-size:14px;font-weight:600;color:var(--siena)">${fmtARS(p.monto)}</div>${p.ganador?`<span class="badge-ganador">✓ Ganador</span>`:`<button class="btn btn-ghost btn-xs" onclick="marcarGanador('${t.id}','${p.id}')">Elegir</button>`}<button class="btn btn-ghost btn-xs" onclick="borrarPresup('${t.id}','${p.id}')">🗑️</button></div>`).join('')}</div>`:`<div style="color:var(--txt-light);font-size:13px;font-style:italic">Sin presupuestos — hacé click en "+ Presupuestos"</div>`}</div>`;}).join('')}</div>`;
+}
+
+// ── GASTOS ──
+function renderGastos(){
+  const{trabajos}=getData();
+  const per=document.getElementById('filtro-gasto-periodo')?.value||'todo';
+  const now=new Date();let list=trabajos.filter(t=>t.costo);
+  if(per==='mes'){const mes=now.toISOString().slice(0,7);list=list.filter(t=>t.fecha?.startsWith(mes));}
+  else if(per==='trim'){const q=Math.floor(now.getMonth()/3);list=list.filter(t=>{if(!t.fecha)return false;const m=parseInt(t.fecha.slice(5,7))-1;return Math.floor(m/3)===q&&t.fecha.startsWith(now.getFullYear().toString());});}
+  else if(per==='anio') list=list.filter(t=>t.fecha?.startsWith(now.getFullYear().toString()));
+  const total=list.reduce((s,t)=>s+parseFloat(t.costo||0),0);
+  document.getElementById('gasto-total-periodo').textContent=fmtARS(total);
+  document.getElementById('gasto-total-trabajos').textContent=list.length;
+  const gc={};getCats().forEach(c=>gc[c.id]=0);list.forEach(t=>{gc[t.categoria]=(gc[t.categoria]||0)+parseFloat(t.costo||0);});
+  const cats=Object.entries(gc).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const maxV=cats[0]?.[1]||1;
+  const el=document.getElementById('gastos-por-cat');
+  if(!cats.length){el.innerHTML=`<div class="empty"><div class="empty-text">Sin gastos en este período</div></div>`;return;}
+  el.innerHTML=`<div class="chart-bar-wrap">${cats.map(([id,v])=>`<div class="chart-bar-row"><div class="chart-bar-label">${catIcon(id)} ${catLabel(id)}</div><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${(v/maxV*100).toFixed(1)}%;background:${v===maxV?'var(--siena)':'var(--ocre)'}"></div></div><div class="chart-bar-value">${fmtARS(v)} <span style="font-size:10px;color:var(--txt-light)">(${total?((v/total)*100).toFixed(0):0}%)</span></div></div>`).join('')}</div>`;
+}
+
+// ── GASTOS EXTRA ──
+const GEX_ICONS={'Nafta tracto':'⛽','Nafta bordeadora':'⛽','Tanza':'🧵','Aceite':'🛢️','Mantenimiento':'🔧','Repuesto':'🪛','Otro insumo':'📦'};
+function renderGastosExtra(){
+  const{gastosextra}=getData();
+  const tipoF=document.getElementById('filtro-gex-tipo')?.value||'';
+  let list=tipoF?gastosextra.filter(g=>g.tipo===tipoF):[...gastosextra];
+  list=list.sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+  const total=gastosextra.reduce((s,g)=>s+parseFloat(g.monto||0),0);
+  document.getElementById('gex-total').textContent=fmtARS(total);
+  document.getElementById('gex-count').textContent=gastosextra.length;
+  const el=document.getElementById('gastosextra-list');
+  if(!list.length){el.innerHTML=`<div class="empty"><div class="empty-icon">⛽</div><div class="empty-text">Sin gastos registrados</div><div class="empty-sub">Registrá nafta, tanza, aceite y otros insumos</div></div>`;return;}
+  el.innerHTML=`<div>${list.map(g=>`<div class="gex-item"><div style="font-size:22px;width:32px;text-align:center;flex-shrink:0">${GEX_ICONS[g.tipo]||'📦'}</div><div style="flex:1"><div style="font-size:13px;font-weight:500">${g.tipo||'Insumo'}</div><div style="font-size:12px;color:var(--txt-light)">${fmtF(g.fecha)}${g.cantidad?' · '+g.cantidad:''}${g.descripcion?' — '+g.descripcion:''}</div></div><div style="font-size:14px;font-weight:600;color:var(--siena);margin-right:8px">${fmtARS(g.monto)}</div><button class="btn btn-ghost btn-xs" onclick="editarGastoExtra('${g.id}')">✏️</button> <button class="btn btn-ghost btn-xs" onclick="borrarGastoExtra('${g.id}')">🗑️</button></div>`).join('')}</div>`;
+}
+
+// ── NOTAS ──
+function renderNotas(){
+  const{notas}=getData();
+  const el=document.getElementById('notas-grid');
+  if(!notas.length){el.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="empty-icon">📝</div><div class="empty-text">Sin notas aún</div></div>`;return;}
+  el.innerHTML=notas.map(n=>`<div class="nota-card" style="background:${n.color||'#fffdf5'}"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:14px;font-weight:500;color:var(--tierra)">${n.titulo}</div><div style="display:flex;gap:4px"><button class="btn btn-ghost btn-xs" onclick="editarNota('${n.id}')">✏️</button><button class="btn btn-ghost btn-xs" onclick="borrarNota('${n.id}')">🗑️</button></div></div><div style="font-size:13px;color:var(--txt-mid);white-space:pre-wrap">${n.contenido||''}</div><div style="font-size:10px;color:var(--txt-light);margin-top:8px">${fmtF(n.fecha)}</div></div>`).join('');
+}
+
+// ── CATEGORIAS ──
+function renderCategorias(){
+  document.getElementById('cats-sistema').innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;padding:4px 0">${CATS_BASE.map(c=>`<span class="cat-tag">${c.icon} ${c.label}</span>`).join('')}</div>`;
+  const custom=load('cats_custom',[]);
+  const el=document.getElementById('cats-custom');
+  if(!custom.length){el.innerHTML=`<div style="color:var(--txt-light);font-size:13px;font-style:italic;padding:8px 0">Sin categorías personalizadas todavía</div>`;}
+  else{el.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:8px;padding:4px 0">${custom.map(c=>`<span class="cat-tag" style="background:#fff8f0">${c.icon} ${c.label} <button onclick="borrarCategoria('${c.id}')" style="background:none;border:none;cursor:pointer;color:var(--terracota);font-size:12px;padding:0 0 0 6px;line-height:1">✕</button></span>`).join('')}</div>`;}
+}
+function agregarCategoria(){
+  const icon=document.getElementById('new-cat-icon').value.trim()||'🏷️';
+  const label=document.getElementById('new-cat-label').value.trim();
+  if(!label){toast('Ingresá un nombre','error');return;}
+  const custom=load('cats_custom',[]);
+  custom.push({id:'c_'+uid(),icon,label});
+  save('cats_custom',custom);
+  document.getElementById('new-cat-icon').value='';
+  document.getElementById('new-cat-label').value='';
+  toast('✅ Categoría agregada','success');
+  renderCategorias();initCatSelects();
+}
+function borrarCategoria(id){
+  if(!confirm('¿Borrar esta categoría?')) return;
+  save('cats_custom',load('cats_custom',[]).filter(c=>c.id!==id));
+  toast('🗑️ Categoría eliminada','info');
+  renderCategorias();initCatSelects();
+}
+
+// ── BACKUP ──
+function renderBackup(){
+  const{trabajos,proveedores,eventos,notas,gastosextra}=getData();
+  document.getElementById('backup-stats').innerHTML=`<div class="stat-card siena"><div class="stat-label">Trabajos</div><div class="stat-value">${trabajos.length}</div></div><div class="stat-card salvia"><div class="stat-label">Proveedores</div><div class="stat-value">${proveedores.length}</div></div><div class="stat-card ocre"><div class="stat-label">Eventos</div><div class="stat-value">${eventos.length}</div></div><div class="stat-card terracota"><div class="stat-label">Notas</div><div class="stat-value">${notas.length}</div></div>`;
+}
+function exportarJSON(){
+  const data={...getData(),cats_custom:load('cats_custom',[]),logo:load('logo','')};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`villaperereca-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
+  toast('✅ Backup descargado','success');
+}
+function importarJSON(e){
+  const file=e.target.files[0];if(!file)return;
+  if(!confirm('⚠️ Esto reemplazará todos los datos actuales. ¿Continuás?')) return;
+  const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);
+    ['trabajos','proveedores','eventos','notas','gastosextra','cats_custom'].forEach(k=>{if(d[k]) save(k,d[k]);});
+    if(d.logo){save('logo',d.logo);renderLogo(d.logo);}
+    toast('✅ Datos importados','success');renderPage(curPage);updateBadges();initCatSelects();
+  }catch{toast('❌ Archivo inválido','error');}};
+  r.readAsText(file);e.target.value='';
+}
+function borrarTodo(){
+  if(!confirm('¿Seguro? Esta acción borrará TODOS los datos.')) return;
+  ['trabajos','proveedores','eventos','notas','gastosextra','cats_custom','logo'].forEach(k=>localStorage.removeItem('vp_'+k));
+  renderLogo('');toast('🗑️ Datos borrados','info');renderPage(curPage);updateBadges();initCatSelects();
+}
+
+// ── MODAL HELPERS ──
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');tempFotos=[];}
+document.querySelectorAll('.modal-overlay').forEach(mo=>{mo.addEventListener('click',e=>{if(e.target===mo)closeModal(mo.id);});});
+
+// ── TRABAJO ──
+function openModalNuevoTrabajo(){
+  tempFotos=[];
+  document.getElementById('trab-id').value='';
+  document.getElementById('trab-fecha').value=new Date().toISOString().slice(0,10);
+  document.getElementById('trab-desc').value='';
+  document.getElementById('trab-prov').value='';
+  document.getElementById('trab-costo').value='';
+  document.getElementById('trab-estado').value='pendiente';
+  document.getElementById('trab-prio').value='media';
+  document.getElementById('trab-notas').value='';
+  document.getElementById('trab-fotos-preview').innerHTML='';
+  document.getElementById('modal-trabajo-title').textContent='Nuevo Trabajo';
+  openModal('modal-trabajo');
+}
+function editarTrabajo(id){
+  const{trabajos}=getData();const t=trabajos.find(x=>x.id===id);if(!t)return;
+  tempFotos=t.fotos?[...t.fotos]:[];
+  document.getElementById('trab-id').value=t.id;
+  document.getElementById('trab-cat').value=t.categoria||CATS_BASE[0].id;
+  document.getElementById('trab-fecha').value=t.fecha||'';
+  document.getElementById('trab-desc').value=t.descripcion||'';
+  document.getElementById('trab-prov').value=t.proveedor||'';
+  document.getElementById('trab-costo').value=t.costo||'';
+  document.getElementById('trab-estado').value=t.estado||'pendiente';
+  document.getElementById('trab-prio').value=t.prioridad||'media';
+  document.getElementById('trab-notas').value=t.notas||'';
+  renderFotosPreview();
+  document.getElementById('modal-trabajo-title').textContent='Editar Trabajo';
+  openModal('modal-trabajo');
+}
+function guardarTrabajo(){
+  const desc=document.getElementById('trab-desc').value.trim();
+  if(!desc){toast('La descripción es obligatoria','error');return;}
+  const trabajos=load('trabajos',[]);
+  const id=document.getElementById('trab-id').value;
+  const obj={id:id||uid(),categoria:document.getElementById('trab-cat').value,fecha:document.getElementById('trab-fecha').value,descripcion:desc,proveedor:document.getElementById('trab-prov').value,costo:parseFloat(document.getElementById('trab-costo').value)||null,estado:document.getElementById('trab-estado').value,prioridad:document.getElementById('trab-prio').value,notas:document.getElementById('trab-notas').value,fotos:[...tempFotos],presupuestos:id?(trabajos.find(x=>x.id===id)?.presupuestos||[]):[]};
+  if(id){const idx=trabajos.findIndex(x=>x.id===id);if(idx>-1)trabajos[idx]=obj;}else trabajos.unshift(obj);
+  save('trabajos',trabajos);closeModal('modal-trabajo');toast('✅ Trabajo guardado','success');renderPage(curPage);updateBadges();
+}
+function borrarTrabajo(id){if(!confirm('¿Borrar este trabajo?'))return;save('trabajos',load('trabajos',[]).filter(t=>t.id!==id));toast('🗑️ Eliminado','info');renderPage(curPage);updateBadges();}
+
+// ── FOTOS ──
+function handleFotos(e){Array.from(e.target.files).forEach(f=>{const r=new FileReader();r.onload=ev=>{tempFotos.push(ev.target.result);renderFotosPreview();};r.readAsDataURL(f);});e.target.value='';}
+function renderFotosPreview(){document.getElementById('trab-fotos-preview').innerHTML=tempFotos.map((f,i)=>`<div style="position:relative"><img class="photo-thumb" src="${f}" onclick="openLightbox('${f}')"><button onclick="removeFoto(${i})" style="position:absolute;top:-4px;right:-4px;background:var(--terracota);color:white;border:none;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;padding:0">✕</button></div>`).join('');}
+function removeFoto(i){tempFotos.splice(i,1);renderFotosPreview();}
+function openLightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('open');}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');}
+
+// ── PROVEEDOR ──
+let provStarVal=0;
+function openModalNuevoProveedor(){provStarVal=0;document.getElementById('prov-id').value='';document.getElementById('prov-nombre').value='';document.getElementById('prov-tel').value='';document.getElementById('prov-notas').value='';document.getElementById('prov-calif').value=0;updateStarUI(0);document.getElementById('modal-prov-title').textContent='Nuevo Proveedor';openModal('modal-proveedor');}
+function editarProveedor(id){const{proveedores}=getData();const p=proveedores.find(x=>x.id===id);if(!p)return;provStarVal=p.calificacion||0;document.getElementById('prov-id').value=p.id;document.getElementById('prov-nombre').value=p.nombre||'';document.getElementById('prov-tel').value=p.telefono||'';document.getElementById('prov-rubro').value=p.rubro||CATS_BASE[0].id;document.getElementById('prov-calif').value=provStarVal;document.getElementById('prov-notas').value=p.notas||'';updateStarUI(provStarVal);document.getElementById('modal-prov-title').textContent='Editar Proveedor';openModal('modal-proveedor');}
+function setProvStar(n){provStarVal=n;document.getElementById('prov-calif').value=n;updateStarUI(n);}
+function updateStarUI(n){document.querySelectorAll('#prov-stars-input .star').forEach((s,i)=>s.classList.toggle('filled',i<n));}
+function guardarProveedor(){
+  const nombre=document.getElementById('prov-nombre').value.trim();if(!nombre){toast('El nombre es obligatorio','error');return;}
+  const proveedores=load('proveedores',[]);const id=document.getElementById('prov-id').value;
+  const obj={id:id||uid(),nombre,telefono:document.getElementById('prov-tel').value,rubro:document.getElementById('prov-rubro').value,calificacion:parseInt(document.getElementById('prov-calif').value)||0,notas:document.getElementById('prov-notas').value};
+  if(id){const idx=proveedores.findIndex(x=>x.id===id);if(idx>-1)proveedores[idx]=obj;}else proveedores.unshift(obj);
+  save('proveedores',proveedores);closeModal('modal-proveedor');toast('✅ Proveedor guardado','success');renderProveedores();
+}
+function borrarProveedor(id){if(!confirm('¿Borrar este proveedor?'))return;save('proveedores',load('proveedores',[]).filter(p=>p.id!==id));toast('🗑️ Eliminado','info');renderProveedores();}
+
+// ── EVENTO ──
+function openModalNuevoEvento(){document.getElementById('evento-id').value='';document.getElementById('evento-titulo').value='';document.getElementById('evento-fecha').value='';document.getElementById('evento-freq').value='';document.getElementById('evento-desc').value='';openModal('modal-evento');}
+function editarEvento(id){const{eventos}=getData();const e=eventos.find(x=>x.id===id);if(!e)return;document.getElementById('evento-id').value=e.id;document.getElementById('evento-titulo').value=e.titulo||'';document.getElementById('evento-fecha').value=e.fecha||'';document.getElementById('evento-cat').value=e.categoria||CATS_BASE[0].id;document.getElementById('evento-freq').value=e.frecuencia||'';document.getElementById('evento-desc').value=e.descripcion||'';openModal('modal-evento');}
+function guardarEvento(){const titulo=document.getElementById('evento-titulo').value.trim();const fecha=document.getElementById('evento-fecha').value;if(!titulo||!fecha){toast('Título y fecha son obligatorios','error');return;}const eventos=load('eventos',[]);const id=document.getElementById('evento-id').value;const obj={id:id||uid(),titulo,fecha,categoria:document.getElementById('evento-cat').value,frecuencia:document.getElementById('evento-freq').value,descripcion:document.getElementById('evento-desc').value};if(id){const idx=eventos.findIndex(x=>x.id===id);if(idx>-1)eventos[idx]=obj;}else eventos.push(obj);save('eventos',eventos);closeModal('modal-evento');toast('✅ Evento guardado','success');renderAgenda();updateBadges();}
+function borrarEvento(id){if(!confirm('¿Borrar este evento?'))return;save('eventos',load('eventos',[]).filter(e=>e.id!==id));toast('🗑️ Eliminado','info');renderAgenda();updateBadges();}
+
+// ── PRESUPUESTOS ──
+function openModalNuevoPresupuesto(){const{trabajos}=getData();if(!trabajos.length){toast('Primero agregá un trabajo','error');return;}openModalPresupuestosFor(trabajos[0].id);}
+function openModalPresupuestosFor(tId){document.getElementById('presup-trab-id').value=tId;document.getElementById('np-prov').value='';document.getElementById('np-monto').value='';document.getElementById('np-notas').value='';renderPresupItems(tId);const{trabajos}=getData();const t=trabajos.find(x=>x.id===tId);document.getElementById('modal-presup-title').textContent=`Presupuestos: ${t?.descripcion?.slice(0,30)||'Trabajo'}`;openModal('modal-presupuesto');}
+function renderPresupItems(tId){const{trabajos}=getData();const t=trabajos.find(x=>x.id===tId);const pr=t?.presupuestos||[];const el=document.getElementById('presup-items-list');if(!pr.length){el.innerHTML=`<div style="color:var(--txt-light);font-size:13px;font-style:italic;margin-bottom:8px">Sin presupuestos aún</div>`;return;}el.innerHTML=pr.map(p=>`<div class="presup-item ${p.ganador?'ganador':''}"><div style="flex:1"><div style="font-size:13px;font-weight:500;${p.ganador?'color:#2a7a3a':''}">${p.proveedor||'Sin nombre'}</div>${p.notas?`<div style="font-size:11px;color:var(--txt-light)">${p.notas}</div>`:''}</div><div style="font-size:14px;font-weight:600;color:var(--siena)">${fmtARS(p.monto)}</div>${p.ganador?`<span class="badge-ganador">✓ Ganador</span>`:`<button class="btn btn-ghost btn-xs" onclick="marcarGanador('${tId}','${p.id}')">Elegir</button>`}<button class="btn btn-ghost btn-xs" onclick="borrarPresupModal('${tId}','${p.id}')">🗑️</button></div>`).join('');}
+function agregarPresupItem(){const tId=document.getElementById('presup-trab-id').value;const prov=document.getElementById('np-prov').value.trim();if(!prov){toast('Ingresá el proveedor','error');return;}const trabajos=load('trabajos',[]);const t=trabajos.find(x=>x.id===tId);if(!t)return;if(!t.presupuestos)t.presupuestos=[];t.presupuestos.push({id:uid(),proveedor:prov,monto:parseFloat(document.getElementById('np-monto').value)||0,notas:document.getElementById('np-notas').value,ganador:false});save('trabajos',trabajos);document.getElementById('np-prov').value='';document.getElementById('np-monto').value='';document.getElementById('np-notas').value='';renderPresupItems(tId);toast('✅ Presupuesto agregado','success');}
+function marcarGanador(tId,pId){const trabajos=load('trabajos',[]);const t=trabajos.find(x=>x.id===tId);if(t?.presupuestos){t.presupuestos.forEach(p=>p.ganador=p.id===pId);save('trabajos',trabajos);renderPresupItems(tId);renderPresupuestos();toast('🏆 Ganador marcado','success');}}
+function borrarPresupModal(tId,pId){const trabajos=load('trabajos',[]);const t=trabajos.find(x=>x.id===tId);if(t?.presupuestos){t.presupuestos=t.presupuestos.filter(p=>p.id!==pId);save('trabajos',trabajos);renderPresupItems(tId);}}
+function borrarPresup(tId,pId){borrarPresupModal(tId,pId);renderPresupuestos();}
+
+// ── GASTO EXTRA ──
+function openModalNuevoGastoExtra(){document.getElementById('gex-id').value='';document.getElementById('gex-tipo').value='Nafta tracto';document.getElementById('gex-fecha').value=new Date().toISOString().slice(0,10);document.getElementById('gex-monto').value='';document.getElementById('gex-cantidad').value='';document.getElementById('gex-desc').value='';document.getElementById('modal-gex-title').textContent='Registrar Gasto Extra';openModal('modal-gastosextra');}
+function editarGastoExtra(id){const{gastosextra}=getData();const g=gastosextra.find(x=>x.id===id);if(!g)return;document.getElementById('gex-id').value=g.id;document.getElementById('gex-tipo').value=g.tipo||'Nafta tracto';document.getElementById('gex-fecha').value=g.fecha||'';document.getElementById('gex-monto').value=g.monto||'';document.getElementById('gex-cantidad').value=g.cantidad||'';document.getElementById('gex-desc').value=g.descripcion||'';document.getElementById('modal-gex-title').textContent='Editar Gasto Extra';openModal('modal-gastosextra');}
+function guardarGastoExtra(){const monto=parseFloat(document.getElementById('gex-monto').value);if(!monto){toast('Ingresá el monto','error');return;}const ge=load('gastosextra',[]);const id=document.getElementById('gex-id').value;const obj={id:id||uid(),tipo:document.getElementById('gex-tipo').value,fecha:document.getElementById('gex-fecha').value,monto,cantidad:document.getElementById('gex-cantidad').value,descripcion:document.getElementById('gex-desc').value};if(id){const idx=ge.findIndex(x=>x.id===id);if(idx>-1)ge[idx]=obj;}else ge.unshift(obj);save('gastosextra',ge);closeModal('modal-gastosextra');toast('✅ Gasto registrado','success');renderGastosExtra();}
+function borrarGastoExtra(id){if(!confirm('¿Borrar este gasto?'))return;save('gastosextra',load('gastosextra',[]).filter(g=>g.id!==id));toast('🗑️ Eliminado','info');renderGastosExtra();}
+
+// ── NOTA ──
+function setNotaColor(c){document.getElementById('nota-color').value=c;}
+function openModalNuevaNota(){document.getElementById('nota-id').value='';document.getElementById('nota-titulo').value='';document.getElementById('nota-contenido').value='';document.getElementById('nota-color').value='#fffdf5';document.getElementById('modal-nota-title').textContent='Nueva Nota';openModal('modal-nota');}
+function editarNota(id){const{notas}=getData();const n=notas.find(x=>x.id===id);if(!n)return;document.getElementById('nota-id').value=n.id;document.getElementById('nota-titulo').value=n.titulo||'';document.getElementById('nota-contenido').value=n.contenido||'';document.getElementById('nota-color').value=n.color||'#fffdf5';document.getElementById('modal-nota-title').textContent='Editar Nota';openModal('modal-nota');}
+function guardarNota(){const titulo=document.getElementById('nota-titulo').value.trim();if(!titulo){toast('El título es obligatorio','error');return;}const notas=load('notas',[]);const id=document.getElementById('nota-id').value;const obj={id:id||uid(),titulo,contenido:document.getElementById('nota-contenido').value,color:document.getElementById('nota-color').value,fecha:new Date().toISOString().slice(0,10)};if(id){const idx=notas.findIndex(x=>x.id===id);if(idx>-1)notas[idx]=obj;}else notas.unshift(obj);save('notas',notas);closeModal('modal-nota');toast('✅ Nota guardada','success');renderNotas();}
+function borrarNota(id){if(!confirm('¿Borrar esta nota?'))return;save('notas',load('notas',[]).filter(n=>n.id!==id));toast('🗑️ Eliminada','info');renderNotas();}
+
+// ── SIDEBAR MOBILE ──
+function toggleSidebar(){
+  const s=document.getElementById('sidebar');
+  const h=document.getElementById('hamburger');
+  const o=document.getElementById('sidebar-overlay');
+  const open=s.classList.toggle('open');
+  h.classList.toggle('open',open);
+  o.classList.toggle('open',open);
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// ── INIT ──
+function init(){
+  initCatSelects();
+  updateDate();
+  const logo=load('logo','');
+  if(logo) renderLogo(logo);
+  renderDashboard();
+  updateBadges();
+}
+init();
+</script>
+</body>
+</html>
